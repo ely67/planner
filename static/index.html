@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8f4">
+    <title>ترم — برنامه‌ریز دانشجویی</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/planner.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="#dashboard"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> ترم<span>.</span></a>
+        <nav aria-label="برنامه‌ریز">
+            <p class="nav-label">برنامه‌ریز</p>
+            <a class="nav-item" data-nav="dashboard" href="#dashboard"><span class="icon grid" aria-hidden="true"></span> نمای کلی</a>
+            <a class="nav-item" data-nav="calendar" href="#calendar"><span class="icon calendar" aria-hidden="true"></span> تقویم</a>
+            <a class="nav-item" data-nav="courses" href="#courses"><span class="icon book" aria-hidden="true"></span> درس‌ها</a>
+        </nav>
+        <section class="sidebar-courses" aria-labelledby="sidebar-course-title">
+            <div class="sidebar-heading">
+                <h2 id="sidebar-course-title" class="nav-label">درس‌های شما</h2>
+                <button class="icon-button" type="button" data-action="add-course" aria-label="افزودن درس">+</button>
+            </div>
+            <div id="sidebar-list"></div>
+        </section>
+        <div class="sidebar-footer"><span class="profile-mark" aria-hidden="true">ت</span><div><strong>برنامه‌ریز دانشجویی</strong></div></div>
+    </aside>
+
+    <main class="workspace">
+        <div class="content">
+            <header class="topbar">
+                <span id="today-label" class="date-label"></span>
+                <button class="button primary" type="button" data-action="add-task"><span aria-hidden="true">+</span> افزودن فعالیت</button>
+            </header>
+            <p id="page-error" class="page-error" role="alert" hidden></p>
+            <div id="view"></div>
+        </div>
+    </main>
+
+    <dialog id="editor" aria-labelledby="editor-title">
+        <form id="editor-form">
+            <div class="dialog-header">
+                <h2 id="editor-title"></h2>
+                <button class="icon-button" type="button" data-action="close-editor" aria-label="بستن">×</button>
+            </div>
+            <div id="form-fields" class="fields"></div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <div class="dialog-actions">
+                <button class="button secondary" type="button" data-action="close-editor">انصراف</button>
+                <button class="button primary" type="submit">ذخیره</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="confirmation" aria-labelledby="delete-title" aria-describedby="delete-description">
+        <form id="delete-form">
+            <div class="dialog-header"><h2 id="delete-title">این مورد حذف شود؟</h2></div>
+            <p id="delete-description"></p>
+            <p class="form-error" id="delete-error" role="alert" hidden></p>
+            <div class="dialog-actions">
+                <button class="button secondary" type="button" data-action="close-confirmation" autofocus>انصراف</button>
+                <button class="button danger" type="submit">حذف</button>
+            </div>
+        </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
